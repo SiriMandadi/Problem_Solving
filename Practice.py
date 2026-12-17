@@ -184,38 +184,59 @@ def n_space(arr):
     return a
 print(n_space([3,0,4,5,0,3,2]))
 # second approach
-def n_time(arr):
-    n=len(arr)
-    i=0
-    while(i<n):
-        if(arr[i]==0):
-            j=i+1
-            while(j<n and arr[j]==0):
-                j+=1
-            if(j<n):
-                temp=arr[i]
-                arr[i]=arr[j]
-                arr[j]=temp
-        i+=1
-    return arr
-print(n_time([2,0,0,3,4,5,0]))
+# def n_time(arr):
+#     n=len(arr)
+#     i=0
+#     while(i<n):
+#         if(arr[i]==0):
+#             j=i+1
+#             while(j<n and arr[j]==0):
+#                 j+=1
+#             if(j<n):
+#                 temp=arr[i]
+#                 arr[i]=arr[j]
+#                 arr[j]=temp
+#         i+=1
+#     return arr
+# print(n_time([2,0,0,3,4,5,0]))
 
-# third approach
-def two_pointers(arr):
+# # third approach
+# def two_pointers(arr):
+#     i=0
+#     n=len(arr)
+#     while(i<n and arr[i]!=0):
+#         i+=1
+#     j=i+1
+#     while(j<n and arr[j]==0):
+#         j+=1
+#     while(j<n):
+#         temp=arr[i]
+#         arr[i]=arr[j]
+#         arr[j]=temp
+#         while(i<n and arr[i]!=0):
+#             i+=1
+#         while(j<n and arr[j]==0):
+#             j+=1
+#     return arr
+# print(two_pointers([3,5,0,0,4,0,6]))
+# Trapping rain water
+# first approach
+def trapping_rain(arr):
     i=0
+    ans=0
     n=len(arr)
-    while(i<n and arr[i]!=0):
-        i+=1
-    j=i+1
-    while(j<n and arr[j]==0):
-        j+=1
-    while(j<n):
-        temp=arr[i]
-        arr[i]=arr[j]
-        arr[j]=temp
-        while(i<n and arr[i]!=0):
-            i+=1
-        while(j<n and arr[j]==0):
+    while(i<n):
+        lm=arr[i]
+        j=i-1
+        while(j>=0):
+            lm=max(lm,arr[j])
+            j-=1
+        rm=arr[i]
+        j=i+1
+        while(j<n):
+            rm=max(rm,arr[j])
             j+=1
-    return arr
-print(two_pointers([3,5,0,0,4,0,6]))
+        ans+=min(lm,rm)-arr[i]
+        i+=1
+    return ans
+print(trapping_rain([3,4,7,6,5,4,2,6]))
