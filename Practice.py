@@ -240,3 +240,42 @@ def trapping_rain(arr):
         i+=1
     return ans
 print(trapping_rain([3,4,7,6,5,4,2,6]))
+# two pointers
+def trapping_rain_water(arr):
+    i=0
+    j=len(arr)-1
+    lm=0
+    rm=0
+    ans=0
+    while(i<j):
+        if(arr[i]<arr[j]):
+            if(arr[i]>=lm):
+                lm=arr[i]
+            else:
+                ans+=lm-arr[i]
+            i+=1
+        else:
+            if(arr[j]>=rm):
+                rm=arr[j]
+            else:
+                ans+=rm-arr[j]
+            j-=1
+    return ans
+print(trapping_rain_water([0,1,0,2,1,0,1,3,2,1,2,1]))
+
+# binary search
+def binary_search(arr):
+    n=len(arr)
+    low=0
+    high=n-1
+    t=10
+    while(low<high):
+        mid=(low+high)//2
+        if(arr[mid]<t):
+            low=mid+1
+        elif(arr[mid]>t):
+            high=mid-1
+        else:
+            return mid
+    return -1
+print(binary_search([2,5,8,10,20,50,60]))
